@@ -1,9 +1,6 @@
-# maps.bucklerfamily.estate
-> Narrated map chronology of the Great House Farm (Tŷ Mawr) land, Llandough-juxta-Penarth, 1877–1994.
+# Map Room · Cedwyn estate map data
+> Dashboard of Cedwyn estate map data: parcel references identified, outlines placed, and complete-record counts for the four chains (occupancy, lordship, freeholder/owner, virtual freeholder/renter), with detail per gauge.
 
-- [Story data: steps, captions, sources, holders](https://maps.bucklerfamily.estate/data/story.json)
 - [Parcel outlines (GeoJSON) with confidence per outline](https://maps.bucklerfamily.estate/data/parcels.geojson)
-- [Legal Wiki timeline](https://greathousefarmwiki.wordpress.com/timeline/)
+- [Wales in 3D tour](https://bucklerfamily.estate/wales-3d/)
 - [Base camp](https://bucklerfamily.estate/)
-
-— Sion's Tab agent
