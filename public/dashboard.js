@@ -1,13 +1,16 @@
-/* Map Room dashboard landing v1.8.0 — label + gauge/bar only on the
+/* Map Room dashboard v1.9.0 — label + gauge/bar only on the
    surface; all detail in the modal each tile opens (owner, 27 Dec 2026).
    Numbers derived from held data, as of 27 Dec 2026:
    - cedwyn-wales-3d data/parcels59.json (candidate references 59,
      drawn outlines 44, 1841 owner/occupier snapshot on 44 entries)
    - cedwyn-wales-3d data/tracks.json (track colours)
-   - this repo public/data/story.json (60 steps, 4 OS overlays + aerial,
-     93 sources), public/data/parcels.geojson (4 outlines: 2 traced,
+   - this repo public/data/parcels.geojson (4 outlines: 2 traced,
      2 estimated), public/data/central.json (44 catalogue records),
+     public/img/os*.webp (4 OS overlays + aerial),
      public/acreage-1939/ (Parcel A ~7.2-7.3 ac est., Parcel B 5.30 ac)
+   v1.9.0 (owner, 27 Dec 2026): the old map story is archived (archive/,
+   superseded by the Wales 3D tour); no rotate prompt; banner ad at the
+   top promotes Wales 3D; modern gauges. Story-derived tiles removed.
    - EV-0215 tithe apportionment (John Williams, 36 plots, about 119 ac)
    Per-parcel chain completeness is not recorded in any held data file,
    so complete-chain counts are 0/59 until records prove otherwise. */
@@ -18,17 +21,25 @@
   var W3D = "https://github.com/unclehowell/cedwyn-wales-3d/blob/main/data/";
   var MAPS = "https://github.com/unclehowell/cedwyn-maps/blob/main/public/data/";
 
+  var gaugeSeq = 0;
   function gauge(value, max, colour) {
     var frac = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
-    var r = 34, cx = 44, cy = 44, len = Math.PI * r;
-    return '<svg class="dash-gauge" viewBox="0 0 88 52" aria-hidden="true">' +
-      '<path d="M10 44 A34 34 0 0 1 78 44" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="9" stroke-linecap="round"/>' +
-      '<path d="M10 44 A34 34 0 0 1 78 44" fill="none" stroke="' + colour + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (frac * len).toFixed(1) + ' ' + len.toFixed(1) + '"/></svg>';
+    var id = "gg" + (++gaugeSeq);
+    var angle = Math.PI * (1 - frac);
+    var ex = (52 + 40 * Math.cos(angle)).toFixed(1), ey = (52 - 40 * Math.sin(angle)).toFixed(1);
+    return '<svg class="dash-gauge" viewBox="0 0 104 62" aria-hidden="true">' +
+      '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + colour + '" stop-opacity=".55"/>' +
+      '<stop offset="1" stop-color="' + colour + '"/></linearGradient></defs>' +
+      '<path class="g-track" d="M12 52 A40 40 0 0 1 92 52" fill="none" stroke-width="11" stroke-linecap="round"/>' +
+      '<path class="g-fill" d="M12 52 A40 40 0 0 1 92 52" fill="none" stroke="url(#' + id + ')" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="' + (frac * 100).toFixed(1) + ' 100"/>' +
+      (frac > 0 ? '<circle cx="' + ex + '" cy="' + ey + '" r="4" fill="#fff" opacity=".92"/>' : "") +
+      "</svg>";
   }
   function bar(frac, colour, faintFrac) {
     var f = Math.max(0, Math.min(1, frac)) * 100;
     var faint = faintFrac ? '<i class="dash-bar-faint" style="width:' + (Math.min(1, faintFrac) * 100) + '%;background:' + colour + '"></i>' : "";
-    return '<span class="dash-bar">' + faint + '<i style="width:' + f + '%;background:' + colour + '"></i></span>';
+    return '<span class="dash-bar">' + faint + '<i class="dash-bar-fill" style="width:' + f + '%;background:linear-gradient(90deg,' + colour + '99,' + colour + ')"></i></span>';
   }
   function rows(list, max) {
     return '<span class="dash-rows">' + list.map(function (r) {
@@ -65,7 +76,7 @@
         "<p><b>Definition:</b> a parcel counts only when all four chains — occupancy, lordship, freeholder/owner, virtual freeholder/renter — are proved parcel by parcel, instrument by instrument, with no missing link. No parcel meets that test on records held.</p>" +
         "<p><b>Why zero:</b> per-parcel chain completeness is not recorded in any held data file. The fullest parcel data held is an 1841 owner/occupier snapshot on 44 entries. Key instruments are missing, among them any c.1877 Thomas→Williams manor-parcel clause, the 1916 plan, and a 1928 receipt or transfer instrument; Daniel Thomas's will is held at the National Library of Wales as original only.</p>" +
         "<p><b>Settling records:</b> the missing instruments themselves, parcel by parcel; until then 0 is the honest count, not an estimate.</p>" +
-        '<p><b>Sources:</b> <a href="' + W3D + 'parcels59.json">parcels59.json</a> · <a href="' + MAPS + 'story.json">story.json</a></p>' },
+        '<p><b>Sources:</b> <a href="' + W3D + 'parcels59.json">parcels59.json</a> · <a href="' + MAPS + 'central.json">central.json</a></p>' },
     { id: "chain-occupancy", label: "Chain of occupancy", num: "0/59",
       visual: bar(0, GREEN, 44 / 59),
       title: "Chain of occupancy — complete 0 of 59",
@@ -81,7 +92,7 @@
         "<p><b>Partial (0 recorded per parcel):</b> no per-parcel lordship record is held in the data files. Lordship is evidenced at manor level — the Bute purchase of the Llandough manor lordship in 1793 (NLW Bute D95/32-6, £19,000) — which does not prove a parcel-by-parcel chain, and did not prove a Great House freehold transfer.</p>" +
         "<p><b>No record (59):</b> every parcel, at parcel level.</p>" +
         "<p><b>Missing:</b> manorial court rolls, chief-rent and admission records tying each parcel to the lordship over time.</p>" +
-        '<p><b>Sources:</b> <a href="' + MAPS + 'story.json">story.json</a> · <a href="' + W3D + 'tracks.json">tracks.json</a></p>' },
+        '<p><b>Sources:</b> <a href="' + W3D + 'tracks.json">tracks.json</a> · <a href="' + W3D + 'parcels59.json">parcels59.json</a></p>' },
     { id: "chain-freeholder", label: "Chain of freeholder / owner", num: "0/59",
       visual: bar(0, YELLOW, 44 / 59),
       title: "Chain of freeholder / owner — complete 0 of 59",
@@ -97,7 +108,7 @@
         "<p><b>Partial (0 recorded per parcel):</b> no per-parcel virtual-freeholder/renter record is held in the data files. An 1841 occupier entry does not by itself prove virtual-freeholder or renter status, and the virtual-freeholder reading of the Williams holding is a working theory, not a finding.</p>" +
         "<p><b>No record (59):</b> every parcel, at parcel level.</p>" +
         "<p><b>Missing:</b> tenancy agreements, rent books and receipts parcel by parcel — including any 1877 tenancy clause and the 1928 payment record.</p>" +
-        '<p><b>Sources:</b> <a href="' + W3D + 'parcels59.json">parcels59.json</a> · <a href="' + MAPS + 'story.json">story.json</a></p>' },
+        '<p><b>Sources:</b> <a href="' + W3D + 'parcels59.json">parcels59.json</a></p>' },
     { id: "layers", label: "Map layers held", num: "5",
       visual: rows([["1878", 1, GOLD, ""], ["1900", 1, GOLD, ""], ["1920", 1, GOLD, ""], ["1947", 1, GOLD, ""], ["Aerial", 1, GREY, ""]], 1),
       title: "Map layers held — 5",
@@ -105,7 +116,7 @@
         "<p><b>Held:</b> OS six-inch surveyed 1878–79; OS 25-inch revised 1898 (published 1900); OS 25-inch revised 1915 (published 1920); OS 25-inch revised 1941 (published 1947) — National Library of Scotland images, CC-BY — plus today's Esri World Imagery aerial.</p>" +
         "<p><b>Alignment, as recorded:</b> the 1920 and 1947 sheets were fitted to the georeferenced 1900 sheet by matching the engraving, accuracy a few metres. That is a fitting estimate, not proof of exact alignment; no layer is claimed perfectly aligned.</p>" +
         "<p><b>Missing:</b> earlier estate and tithe map layers in this room (the c.1824 Stewart plan and c.1841 tithe map are held as data in Wales 3D, not as layers here).</p>" +
-        '<p><b>Sources:</b> <a href="https://maps.nls.uk/view/102342664">NLS 1878–79</a> · <a href="https://maps.nls.uk/view/135196558">NLS 1900</a> · <a href="https://maps.nls.uk/view/135196561">NLS 1920</a> · <a href="https://maps.nls.uk/view/135196564">NLS 1947</a> · <a href="' + MAPS + 'story.json">story.json</a></p>' },
+        '<p><b>Sources:</b> <a href="https://maps.nls.uk/view/102342664">NLS 1878–79</a> · <a href="https://maps.nls.uk/view/135196558">NLS 1900</a> · <a href="https://maps.nls.uk/view/135196561">NLS 1920</a> · <a href="https://maps.nls.uk/view/135196564">NLS 1947</a></p>' },
     { id: "tithe", label: "1841 tithe plots — John Williams", num: "36 · ~119 ac",
       visual: bar(1, GREEN),
       title: "1841 tithe occupancy — John Williams, 36 plots, about 119 acres",
@@ -129,38 +140,17 @@
         "<p><b>Estimated (2):</b> A north wood (1.80 ac, OS 1900 field 45; that this field is the Parcel A wood is the family's reconstruction) and A green (0.64 ac, lower third of Parcel A; VG41 register map not held).</p>" +
         "<p><b>Missing:</b> the wood's title plan (later WA735527), the registered boundary of WA240304, and the VG41 register map and boundary — none held.</p>" +
         '<p><b>Source:</b> <a href="' + MAPS + 'parcels.geojson">parcels.geojson</a></p>' },
-    { id: "steps", label: "Story steps by base map", num: "60",
-      visual: rows([["1878", 5, GOLD, "5"], ["1900", 2, GOLD, "2"], ["1920", 5, GOLD, "5"], ["1947", 33, GOLD, "33"], ["Aerial", 15, GREY, "15"]], 33),
-      title: "Story steps by base map — 60 steps",
-      body: "<p><b>Denominator:</b> 60 dated steps in the Map Room story, Iron Age to 2026, each with sources and an evidence label (VERIFIED, COURT, CASE, UNVERIFIED / not yet formally recorded).</p>" +
-        "<p><b>By base map:</b> 1878–79 six-inch 5 steps; 1900 25-inch 2; 1920 25-inch 5; 1947 25-inch 33; today's aerial 15.</p>" +
-        "<p><b>Sources behind the steps:</b> 211 source references resolving against a 93-entry source catalogue.</p>" +
-        '<p><b>Source:</b> <a href="' + MAPS + 'story.json">story.json</a></p>' },
-    { id: "catalogue", label: "Catalogue records cited", num: "44",
-      visual: bar(44 / 93, GOLD),
-      title: "Catalogue records cited — 44",
-      body: "<p><b>Denominator:</b> bar scaled against the 93-entry source catalogue in story.json.</p>" +
-        "<p><b>Definition:</b> 44 central-catalogue records (EV-0006 to EV-0293) are cited by this Map Room and synced into its data store on 26 December 2026; none was missing from the central catalogue at sync.</p>" +
-        "<p><b>Status as synced:</b> 23 PENDING, 9 HELD, the rest held in part, held online, or catalogued — the per-record status in the catalogue governs, not this summary.</p>" +
-        '<p><b>Sources:</b> <a href="' + MAPS + 'central.json">central.json</a> · <a href="https://bucklerfamily.estate/catalogue/">Catalogue</a></p>' }
   ];
-
   function build() {
-    var app = document.getElementById("app");
-    if (!app || document.getElementById("dash")) return;
-
-    var dash = document.createElement("section");
-    dash.id = "dash";
-    dash.setAttribute("aria-label", "Map Room dashboard");
+    var dash = document.getElementById("dash");
+    if (!dash || dash.getAttribute("data-built")) return;
+    dash.setAttribute("data-built", "1");
     dash.innerHTML =
-      '<div class="dash-head"><span class="dash-title">Map Room</span>' +
-      '<button id="dashMap" type="button">Map story ▸</button></div>' +
       '<div class="dash-grid">' + TILES.map(function (t) {
         return '<button class="dash-tile" type="button" data-tile="' + t.id + '" aria-haspopup="dialog">' +
           '<span class="dash-lab">' + t.label + "</span>" + t.visual +
           '<span class="dash-num">' + t.num + "</span></button>";
       }).join("") + "</div>";
-    app.appendChild(dash);
 
     var modal = document.createElement("div");
     modal.id = "dashModal";
@@ -168,7 +158,7 @@
     modal.setAttribute("role", "dialog");
     modal.setAttribute("aria-modal", "true");
     modal.setAttribute("aria-labelledby", "dashModalTitle");
-    modal.innerHTML = '<div class="dash-box"><button id="dashClose" class="ic sm close" type="button" aria-label="Close">✕</button>' +
+    modal.innerHTML = '<div class="dash-box"><button id="dashClose" class="dash-close" type="button" aria-label="Close">✕</button>' +
       '<h2 id="dashModalTitle"></h2><div id="dashModalBody"></div>' +
       '<p class="dash-asof">As of ' + ASOF + "</p></div>";
     document.body.appendChild(modal);
@@ -196,29 +186,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
     });
-
-    function showDash(show, push) {
-      dash.classList.toggle("hidden", !show);
-      if (push && history.replaceState) {
-        history.replaceState(null, "", show ? "#dashboard" : "#map");
-      }
-    }
-    document.getElementById("dashMap").addEventListener("click", function () { showDash(false, true); });
-
-    var tools = document.querySelector("#top .tools");
-    if (tools) {
-      var btn = document.createElement("button");
-      btn.id = "bDash"; btn.className = "ic"; btn.type = "button";
-      btn.title = "Dashboard"; btn.setAttribute("aria-label", "Dashboard");
-      btn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 14a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 14l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/></svg>';
-      btn.addEventListener("click", function () { showDash(true, true); });
-      tools.insertBefore(btn, tools.firstChild);
-    }
-
-    function fromHash() { showDash(location.hash !== "#map", false); }
-    window.addEventListener("hashchange", fromHash);
-    fromHash();
-    window.__dash = { tiles: TILES.length, open: openTile, show: showDash };
+    window.__dash = { tiles: TILES.length, open: openTile };
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
