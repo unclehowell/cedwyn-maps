@@ -99,3 +99,33 @@ html.ghf-shell body{overflow:hidden!important}
 #panel .foot .attr{display:none}
 #map.os{background:#ece6d6}
 #cQuote{background:rgba(200,16,46,.22)!important}#cQuote p{color:#fff!important}#cQuote cite{color:#ffb3bd!important}
+
+/* v1.8.0 Map Room dashboard landing: label + gauge/bar + number only */
+#dash{position:absolute;inset:0;z-index:2100;overflow:auto;background:var(--bg);padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+#dash.hidden{display:none!important}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto 12px}
+.dash-title{font-weight:700;font-size:20px;color:var(--gold)}
+#dashMap{background:var(--gold);color:#111;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700}
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:1100px;margin:0 auto}
+@media(min-width:700px){.dash-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1024px){.dash-grid{grid-template-columns:repeat(4,1fr)}}
+.dash-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:132px;padding:14px 10px;background:#1b1d21;border:1px solid var(--line);border-radius:14px;color:var(--fg);text-align:center}
+.dash-tile:focus-visible,#dashMap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dash-lab{font-size:13px;color:var(--mut);line-height:1.25}
+.dash-num{font-weight:700;font-size:17px;line-height:1.2}
+.dash-gauge{width:88px;height:52px;flex:none}
+.dash-bar{position:relative;display:block;width:100%;max-width:180px;height:14px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden}
+.dash-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.dash-bar .dash-bar-faint{opacity:.32}
+.dash-rows{display:flex;flex-direction:column;gap:5px;width:100%;max-width:200px}
+.dash-row{display:grid;grid-template-columns:44px 1fr 52px;align-items:center;gap:7px}
+.dash-row .dash-bar{max-width:none;height:11px}
+.dash-row-lab{font-size:11px;color:var(--mut);text-align:right}
+.dash-row-num{font-size:11px;text-align:left}
+#dashModal{position:fixed;inset:0;z-index:2200;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+#dashModal.hidden{display:none!important}
+.dash-box{background:#1b1d21;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:86dvh;overflow:auto;position:relative;text-align:left}
+.dash-box h2{margin:0 36px 10px 0;color:var(--gold);font-size:19px;line-height:1.3}
+.dash-box p{margin:8px 0;line-height:1.5}
+.dash-box a{color:#cfe0ff}
+.dash-asof{font-size:12px;color:var(--mut)}
