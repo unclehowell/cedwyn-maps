@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0] - 2026-12-28
+### Added
+- Federated catalogue slice (public/data/catalogue-slice.json): the 44
+  central-catalogue records pertaining to maps/parcels, reference +
+  cached copy, centre wins, hash-checked by tools/sync_slice.py.
+- Client-side cache (public/sw.js): dashboard shell + slice cache-first,
+  so the dashboard opens when bucklerfamily.estate is down; modal as-of
+  line shows slice sync date and labels stale data plainly.
+Counts and surface unchanged (59, 44/59, 0/59 + four chains, layers 5,
+tithe 36/~119 ac, A ~7.2-7.3/B 5.30, 2/4).
+
+
 ## [1.9.0] - 2026-12-27
 
 ### Changed
