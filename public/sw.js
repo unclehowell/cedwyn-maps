@@ -1,4 +1,4 @@
-/* Map Room service worker v1.10.0 — client-side cache (owner federated
+/* Map Room service worker v1.10.1 — client-side cache (owner federated
    architecture, 27 Dec 2026). Cache-first for the dashboard shell and
    this webapp's catalogue slice, so the dashboard still opens when
    bucklerfamily.estate is down (Cloudflare quota) or the visitor is
@@ -6,12 +6,12 @@
    caches are deleted on activate. Same-origin GET only; the shared
    header script and catalogue links stay network-only. */
 "use strict";
-var VERSION = "maps-v1.10.0";
+var VERSION = "maps-v1.10.1";
 var SHELL = [
   "./",
   "index.html",
-  "style.css?v=1.10.0",
-  "dashboard.js?v=1.10.0",
+  "style.css?v=1.10.1",
+  "dashboard.js?v=1.10.1",
   "data/catalogue-slice.json",
   "data/parcels.geojson",
   "acreage-1939/"

@@ -1,0 +1,18 @@
+name: release-parity
+# Local release-marker check: .version, CHANGELOG top entry, index.html,
+# sw.js, dashboard.js, style.css, slice note and APP-README.md must agree.
+# The live apex + mirror comparison is tools/check_release_parity.py --live,
+# run by hand after a release lands.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release version markers
+        run: python3 tools/check_release_parity.py
