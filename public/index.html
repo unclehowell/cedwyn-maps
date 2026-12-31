@@ -9,8 +9,9 @@
 <meta property="og:description" content="Parcels identified, outlines placed, complete records by chain — gauges and bars, detail on tap.">
 <meta property="og:image" content="https://maps.bucklerfamily.estate/img/og.jpg">
 <meta name="theme-color" content="#111214">
-<link rel="stylesheet" href="style.css?v=1.9.0">
+<link rel="stylesheet" href="style.css?v=1.10.0">
 <link rel="alternate" type="application/geo+json" href="data/parcels.geojson" title="Parcel outlines">
+<link rel="alternate" type="application/json" href="data/catalogue-slice.json" title="Map Room catalogue slice">
 <script src="https://bucklerfamily.estate/ghf-lang/ghf-boot.js?v=2.0.3"></script>
 </head>
 <body>
@@ -21,7 +22,7 @@
 <main id="app">
   <section id="dash" aria-label="Map Room dashboard"></section>
   <footer id="dashFoot">
-    <span>Map Room · v1.9.0</span>
+    <span>Map Room · v1.10.0</span>
     <nav aria-label="Legal">
       <a href="https://bucklerfamily.estate/licence/">Licence</a> ·
       <a href="https://bucklerfamily.estate/privacy/">Privacy</a> ·
@@ -29,6 +30,7 @@
     </nav>
   </footer>
 </main>
-<script src="dashboard.js?v=1.9.0"></script>
+<script src="dashboard.js?v=1.10.0"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
 </body>
 </html>

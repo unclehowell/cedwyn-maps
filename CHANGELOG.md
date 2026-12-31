@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.10.0] - 2026-12-28
+### Added
+- Federated catalogue slice (public/data/catalogue-slice.json): the 44
+  central-catalogue records pertaining to maps/parcels, reference +
+  cached copy, centre wins, hash-checked by tools/sync_slice.py.
+- Client-side cache (public/sw.js): dashboard shell + slice cache-first,
+  so the dashboard opens when bucklerfamily.estate is down; modal as-of
+  line shows slice sync date and labels stale data plainly.
+Counts and surface unchanged (59, 44/59, 0/59 + four chains, layers 5,
+tithe 36/~119 ac, A ~7.2-7.3/B 5.30, 2/4).
+
+
+## [1.9.0] - 2026-12-27
+
+### Changed
+- Owner, 27 Dec 2026 (cedwyn-maps#23): the story is now the Wales 3D tour webapp. The existing maps story is archived to `archive/` (outside the served `public/` path, preserved not deleted) and no longer appears in the served app: no "Map story" button, no story player, film links or story-steps tile; `public/app.js` and `public/data/story.json` are archived stubs, `public/video/` redirects to https://bucklerfamily.estate/wales-3d/ .
+- No rotate-your-phone prompt anywhere in the maps app, portrait or landscape.
+- Banner ad at the very top promoting the Wales 3D tour, full width and 68px high like the Garden City flower banner, whole banner clickable to https://bucklerfamily.estate/wales-3d/ , over the held 1947 OS sheet image with a dark overlay.
+- Modern gauges: gradient arc gauges with end dot, pill gradient bars with sheen, glass tiles with depth and lift; label + number only on the surface, modal detail unchanged. 11 tiles (story-steps and catalogue tiles removed with the story; remaining numbers/definitions unchanged: 59 identified, 44/59 placed, 0/59 complete + four chain bars, layers 5, tithe 36/~119 ac, Parcel A/B, 2/4 traced).
+
 ## [1.8.0] - 2026-12-27
 
 ### Added

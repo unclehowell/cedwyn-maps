@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB" data-ghf-native="dark" data-ghf-chat="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map Room · Cedwyn estate map data</title>
+<meta name="description" content="Map Room dashboard: Cedwyn estate parcels identified, outlines placed, and how complete the four chains of record are — occupancy, lordship, freeholder/owner, virtual freeholder/renter.">
+<meta property="og:title" content="Map Room · Cedwyn estate map data">
+<meta property="og:description" content="Parcels identified, outlines placed, complete records by chain — gauges and bars, detail on tap.">
+<meta property="og:image" content="https://maps.bucklerfamily.estate/img/og.jpg">
+<meta name="theme-color" content="#111214">
+<link rel="stylesheet" href="style.css?v=1.10.1">
+<link rel="alternate" type="application/geo+json" href="data/parcels.geojson" title="Parcel outlines">
+<link rel="alternate" type="application/json" href="data/catalogue-slice.json" title="Map Room catalogue slice">
+<script src="https://bucklerfamily.estate/ghf-lang/ghf-boot.js?v=2.0.3"></script>
+</head>
+<body>
+<a id="tourBanner" href="https://bucklerfamily.estate/wales-3d/" aria-label="Wales in 3D — fly the Cedwyn estate tour">
+  <span class="tb-text"><b>Wales in 3D</b><span>Fly the Cedwyn estate, 1667 to today</span></span>
+  <span class="tb-go" aria-hidden="true">▸</span>
+</a>
+<main id="app">
+  <section id="dash" aria-label="Map Room dashboard"></section>
+  <footer id="dashFoot">
+    <span>Map Room · v1.10.1</span>
+    <nav aria-label="Legal">
+      <a href="https://bucklerfamily.estate/licence/">Licence</a> ·
+      <a href="https://bucklerfamily.estate/privacy/">Privacy</a> ·
+      <a href="https://bucklerfamily.estate/">Base camp</a>
+    </nav>
+  </footer>
+</main>
+<script src="dashboard.js?v=1.10.1"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
