@@ -32,7 +32,7 @@
    "B": "5.30"
   },
   "outlines_traced": "2/4",
-  "note": "Counts as displayed v1.9.0, derived from held data (parcels59.json, parcels.geojson, central.json, EV-0215). Flywheel recomputes and flags drift; never edit counts by hand to match a wish."
+  "note": "Counts as displayed v1.10.1, derived from held data (parcels59.json, parcels.geojson, central.json, EV-0215). Flywheel recomputes and flags drift; never edit counts by hand to match a wish."
  },
  "records": [
   {
