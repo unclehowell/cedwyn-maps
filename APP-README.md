@@ -1,33 +1,24 @@
-# maps.bucklerfamily.estate — Map Room
+# maps.bucklerfamily.estate
 
-Cedwyn estate map-data dashboard: label + gauge/bar + number only on the
-surface, detail in a modal per tile. v1.9.0: banner ad at the top
-(full width, 68px) promoting the Wales 3D tour
-(https://bucklerfamily.estate/wales-3d/); modern gradient gauges/bars;
-11 tiles — parcel references identified 59, outlines placed 44/59,
-complete records all four chains 0/59, four chain bars (occupancy,
-lordship, freeholder/owner, virtual freeholder/renter), map layers
-held 5, 1841 tithe plots John Williams 36 (~119 ac), Parcel A
-~7.2-7.3 ac / Parcel B 5.30 ac, outlines traced 2/4. No
-rotate-your-phone prompt.
+Tŷ Mawr (Great House Farm), Llandough-juxta-Penarth: a narrated, full-screen map story, told as our case, of how an ancient Welsh home, stewarded by one family since at least 1667, became Church View Close. v1.8.0: map-data dashboard landing (gauges/bars, label only, modal detail, #dashboard) over the map story; 60 steps from the Iron Age to 2026, each with its sources and an evidence label (VERIFIED, COURT, CASE, UNVERIFIED / not yet formally recorded).
 
-The old narrated map story is archived in `archive/` (27 Dec 2026,
-owner instruction), superseded by the Wales 3D tour; it no longer
-appears in the served app.
-
-- `public/index.html`, `public/dashboard.js`, `public/style.css`: the dashboard and banner.
+- `public/dashboard.js`: dashboard landing tiles and modals (numbers derived from held data, as-of in file header).
+- `public/index.html`, `public/app.js`, `public/style.css`: the app (Leaflet 1.9.4, vendored under `public/vendor/leaflet/`, BSD-2-Clause).
+- `public/data/story.json`: the steps (date, caption, narration text, sources, holder per parcel by the records held and by our case).
 - `public/data/parcels.geojson`: parcel outlines, each with a confidence field (traced from a source, or estimated) and how it was made.
-- `public/data/central.json`: catalogue records synced for this room.
-- `public/acreage-1939/`: Parcel A/B acreage page.
-- `public/img/os*.webp`: Ordnance Survey sheets (six-inch 1878–79; 25-inch 1900, 1920, 1947), images from the National Library of Scotland, CC-BY.
-- `archive/`: the archived story (steps, player, film page), preserved not deleted.
+- `public/img/os*.webp`: Ordnance Survey sheets (six-inch 1878–79; 25-inch 1900, 1920, 1947), images from the National Library of Scotland, CC-BY. The 1920 and 1947 sheets were fitted to the georeferenced 1900 sheet by feature matching.
+- `public/audio/*.mp3`: narration, synthesised speech (voice “George”), one clip per step.
 
-Static site: Cloudflare Pages project bucklerfamily-maps, output
-`public/`, no build step; github.io mirror on the `gh-pages` branch
-(snapshot, re-synced per release).
+Static site: Cloudflare Pages project bucklerfamily-maps, branch `maps`, output `public/`, no build step.
+
+
+— Sion's Tab agent
+
 
 ## Rights and licence
 
 © Williams–Buckler family. All rights reserved. Licence terms apply.
 
 The content and original code in this repository are not open source. You may read it, link to it and quote it fairly with credit. Any other copying, adaptation or commercial use (books, film, TV, documentary, podcasts, paid articles, AI training) needs a written licence first. Full terms: https://bucklerfamily.estate/licence/ · Apply: https://bucklerfamily.estate/enquire/ · See `LICENSE` and `NOTICE`. Third-party components keep their own licences.
+
+ — Sion's Tab agent
