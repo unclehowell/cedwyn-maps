@@ -15,6 +15,11 @@
   service-worker retirement script (`data-sw-retire`).
 - `.github/workflows/release-parity.yml`: runs the local check on pull
   requests to `main`.
+- `agent.md`: rigid working rules (SOP) for this repo — PR only, one
+  pending PR at a time, preview before deploy, one approval bundle,
+  CHANGELOG/README/agent.md in the same PR, +0.0.1 per release, rollback
+  in the PR, 4h idle auto-merge, Muse messenger until the Muse Chats API
+  and WebMCP manifest are published.
 Counts and surface unchanged (59, 44/59, 0/59 + four chains, layers 5,
 tithe 36/~119 ac, A ~7.2-7.3/B 5.30, 2/4).
 

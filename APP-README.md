@@ -1,8 +1,9 @@
 # maps.bucklerfamily.estate — Map Room
 
 Cedwyn estate map-data dashboard: label + gauge/bar + number only on the
-surface, detail in a modal per tile. v1.10.1: version markers aligned
-and release parity check added (no count or surface change); banner ad at the top
+surface, detail in a modal per tile. v1.10.1: version markers aligned,
+release parity check added, and agent.md working rules added (no count or
+surface change); banner ad at the top
 (full width, 68px) promoting the Wales 3D tour
 (https://bucklerfamily.estate/wales-3d/); modern gradient gauges/bars;
 11 tiles — parcel references identified 59, outlines placed 44/59,
@@ -22,6 +23,7 @@ appears in the served app.
 - `public/data/catalogue-slice.json`: catalogue slice (44 records), rebuilt by `tools/sync_slice.py` from the central catalogue cache.
 - `public/sw.js`: client cache service worker (`maps-v1.10.1`).
 - `tools/check_release_parity.py`: release parity check; local by default, `--live` also compares the apex page and the github.io mirror.
+- `agent.md`: rigid working rules (SOP) for this repo: PR only, one pending PR at a time, preview before deploy, one approval bundle, +0.0.1 per release, rollback in the PR.
 - `public/acreage-1939/`: Parcel A/B acreage page.
 - `public/img/os*.webp`: Ordnance Survey sheets (six-inch 1878–79; 25-inch 1900, 1920, 1947), images from the National Library of Scotland, CC-BY.
 - `archive/`: the archived story (steps, player, film page), preserved not deleted.
