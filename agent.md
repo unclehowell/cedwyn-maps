@@ -4,6 +4,13 @@ Rigid standard operating procedure (SOP) for this repository, for Freebuff
 and for the paired Muse maps chat. Only the owner can bypass a rule. A
 bypass needs the owner's express words.
 
+## Brand guideline
+- Central brand guideline: unclehowell/cedwyn-brand, version 0.1.0,
+  as of 2027-01-01. Read it before any UI change. Record the version
+  and as-of date in every PR.
+- Standard shared header/footer, day/night theme and glass surfaces come
+  from that repo. Do not invent a second set.
+
 ## Channels
 - Freebuff and the paired Muse maps chat talk through the Muse messenger
   and the PRs of this repository. Do not use anything else.
