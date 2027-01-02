@@ -1,0 +1,35 @@
+name: sync-slice
+# Rebuild the derived catalogue slice (public/data/catalogue-slice.json) from
+# held data when its inputs or builder change, and commit it when the bytes
+# differ. No network: inputs are public/data/central.json, parcels.geojson,
+# parcelA.geojson. Same pattern as sync-central.yml; never force-pushes.
+on:
+  push:
+    branches: [main, 'release/**']
+    paths:
+      - tools/sync_slice.py
+      - public/data/central.json
+      - public/data/parcels.geojson
+      - public/data/parcelA.geojson
+      - .github/workflows/sync-slice.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-slice
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}", fetch-depth: 1 }
+      - name: Rebuild the slice from held data
+        run: python3 tools/sync_slice.py --central public/data/central.json --parcels public/data/parcels.geojson --parcel-a public/data/parcelA.geojson --out public/data/catalogue-slice.json
+      - name: Commit when the slice changed
+        run: |
+          git add public/data/catalogue-slice.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="cedwyn-slice-sync" -c user.email="actions@users.noreply.github.com" commit -q -m "public/data/catalogue-slice.json: rebuild from held data (sync_slice.py)"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

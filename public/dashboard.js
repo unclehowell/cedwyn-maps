@@ -1,4 +1,4 @@
-/* Map Room dashboard v1.10.0 — label + gauge/bar only on the
+/* Map Room dashboard v1.10.1 — label + gauge/bar only on the
    surface; all detail in the modal each tile opens (owner, 27 Dec 2026).
    Numbers derived from held data, as of 27 Dec 2026:
    - cedwyn-wales-3d data/parcels59.json (candidate references 59,
@@ -16,6 +16,11 @@
    worker client cache; modal as-of line reads the slice sync date and
    says so plainly when it is stale. Surface and counts unchanged.
    - EV-0215 tithe apportionment (John Williams, 36 plots, about 119 ac)
+   v1.10.1 (31 Dec 2026): version-marker fix and release parity check
+   only. Stale v1.9.0 labels aligned in style.css, tools/sync_slice.py,
+   the slice note and APP-README.md; version bumped in .version,
+   index.html, sw.js (cache maps-v1.10.1) and this header. No count or
+   surface change.
    Per-parcel chain completeness is not recorded in any held data file,
    so complete-chain counts are 0/59 until records prove otherwise. */
 (function () {

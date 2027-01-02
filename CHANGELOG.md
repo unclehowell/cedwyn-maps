@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.10.1] - 2026-12-31
+### Fixed
+- Stale version markers aligned to the release: `public/style.css`
+  header and `tools/sync_slice.py` gauge note (both said v1.9.0),
+  `APP-README.md`, and the rebuilt slice note. Version bumped in
+  `.version`, `public/index.html`, `public/dashboard.js` and
+  `public/sw.js` (cache `maps-v1.10.1`).
+### Added
+- `tools/check_release_parity.py`: checks every local version marker
+  against `.version` and the top CHANGELOG entry. With `--live` it also
+  compares the apex page and the github.io mirror, checks the key assets
+  answer 200, and reports whether the apex wrapper injects the
+  service-worker retirement script (`data-sw-retire`).
+- `.github/workflows/release-parity.yml`: runs the local check on pull
+  requests to `main`.
+- `agent.md`: rigid working rules (SOP) for this repo — PR only, one
+  pending PR at a time, preview before deploy, one approval bundle,
+  CHANGELOG/README/agent.md in the same PR, +0.0.1 per release, rollback
+  in the PR, 4h idle auto-merge, Muse messenger until the Muse Chats API
+  and WebMCP manifest are published.
+Counts and surface unchanged (59, 44/59, 0/59 + four chains, layers 5,
+tithe 36/~119 ac, A ~7.2-7.3/B 5.30, 2/4).
+
 ## [1.10.0] - 2026-12-28
 ### Added
 - Federated catalogue slice (public/data/catalogue-slice.json): the 44

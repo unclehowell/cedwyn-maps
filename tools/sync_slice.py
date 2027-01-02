@@ -83,7 +83,7 @@ def build(central, parcels, parcel_a):
             "tithe_1841_john_williams": "36 plots, about 119 acres",
             "parcel_acres": {"A": "~7.2-7.3 estimated", "B": "5.30"},
             "outlines_traced": "2/4",
-            "note": "Counts as displayed v1.9.0, derived from held data "
+            "note": "Counts as displayed v1.10.1, derived from held data "
                     "(parcels59.json, parcels.geojson, central.json, "
                     "EV-0215). Flywheel recomputes and flags drift; "
                     "never edit counts by hand to match a wish.",
